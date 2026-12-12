@@ -1,0 +1,21 @@
+{
+  "payload_id": "zc-parity-1.0.0",
+  "version": "1.0.0",
+  "kind": "zero_click_product_bundle",
+  "description": "Non-interactive product payload: seeds Layer 0 snapshot, planner policy defaults, implant runtime hooks marker, and verification. Not a vulnerability exploit.",
+  "requires_interaction": false,
+  "stages": [
+    "verify_tree",
+    "seed_state",
+    "write_policy_defaults",
+    "write_delivery_intent_template",
+    "write_task_bundle",
+    "emit_receipt"
+  ],
+  "artifacts": [
+    "policy_defaults.json",
+    "delivery_intent.json",
+    "task_bundle.json",
+    "channel_preference.json"
+  ]
+}

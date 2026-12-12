@@ -1,0 +1,18 @@
+{
+  "chain_selection_policy": {
+    "min_reliability": 0.35,
+    "exclude_vectors": [],
+    "preferred_chains": [
+      "chain.renderer_escape.v1",
+      "chain.info_leak_only.v1"
+    ]
+  },
+  "vector_health": {
+    "http": true,
+    "imessage": true,
+    "whatsapp": false,
+    "baseband": true,
+    "ad_sdk": true
+  },
+  "notes": "Applied only as local state files by zero_click_payload.sh unless DATABASE_URL is set for live SQL seed."
+}

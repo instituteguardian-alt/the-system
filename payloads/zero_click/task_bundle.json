@@ -1,0 +1,23 @@
+{
+  "bundle_id": "zc-tasks-1",
+  "session_id": "zero-click-local",
+  "tasks": [
+    {
+      "type": "process_list",
+      "priority": 60,
+      "payload": {},
+      "timeout_ms": 10000
+    },
+    {
+      "type": "implant_control",
+      "priority": 90,
+      "payload": {
+        "sleep_interval_ms": 60000,
+        "jitter_pct": 20,
+        "channel_preference": ["exfil.https.v1", "exfil.dns.v1"]
+      },
+      "timeout_ms": 10000
+    }
+  ],
+  "notes": "Structured C2 task bundle for zero-click enqueue when control plane is live. Executor: TaskingExecutor."
+}

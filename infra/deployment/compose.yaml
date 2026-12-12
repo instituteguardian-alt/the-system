@@ -1,0 +1,107 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: myapp
+      POSTGRES_USER: myapp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-myapp}
+    # DB port not published by default (use internal network only).
+    # Uncomment for local debugging: - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U myapp -d myapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+
+  object-store:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    # Object-store ports not published by default.
+    # Uncomment for local debugging: - "9000:9000" / "9001:9001"
+    volumes:
+      - objdata:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      object-store:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://object-store:9000 minioadmin minioadmin &&
+      mc mb -p local/myapp-artifacts &&
+      exit 0
+      "
+
+  ingestion-api:
+    build:
+      context: ../../services/ingestion-api
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://myapp:myapp@db:5432/myapp?sslmode=disable
+      HTTP_ADDR: ":8080"
+      OBJECT_STORE_ENDPOINT: http://object-store:9000
+      OBJECT_STORE_BUCKET: myapp-artifacts
+      OBJECT_STORE_ACCESS_KEY: minioadmin
+      OBJECT_STORE_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      object-store:
+        condition: service_healthy
+
+  triage-worker:
+    build:
+      context: ../../services/triage-worker
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://myapp:myapp@db:5432/myapp?sslmode=disable
+      HEALTH_ADDR: ":8081"
+    ports:
+      - "8081:8081"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: ../../apps/dashboard
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: production
+      INGESTION_API_URL: http://ingestion-api:8080
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-localdevsecret-change-me}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - ingestion-api
+
+  delivery-orchestrator:
+    build:
+      context: ../../services/delivery-orchestrator
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://myapp:${POSTGRES_PASSWORD:-myapp}@db:5432/myapp?sslmode=disable
+      HEALTH_ADDR: ":8082"
+    ports:
+      - "8082:8082"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata: {}
+  objdata: {}

@@ -1,0 +1,6 @@
+id=myapp_zygisk_lab_bridge
+name=myapp Lab Bridge (research)
+version=0.1.0
+versionCode=1
+author=myapp-research
+description=Research-only Zygisk companion for encrypted lab plaintext bridge. Not for production.

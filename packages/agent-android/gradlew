@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Minimal Gradle wrapper launcher. Requires gradle-wrapper.jar (run
+# `gradle wrapper` once on a machine with Gradle to generate the JAR).
+DIR=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+JAR="$DIR/gradle/wrapper/gradle-wrapper.jar"
+if [ ! -f "$JAR" ]; then
+  echo "Missing $JAR" >&2
+  echo "Run: gradle wrapper --gradle-version 8.9" >&2
+  exit 1
+fi
+exec java -jar "$JAR" "$@"

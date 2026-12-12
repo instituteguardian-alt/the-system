@@ -1,0 +1,11 @@
+{
+  "telemetryEvent": ["captured_at", "channel", "client_seq", "endpoint_id", "event_id", "ingested_at", "payload", "schema_version", "tenant_id"],
+  "payloadSession": ["content", "kind", "source"],
+  "payloadSensor": ["kind", "sensor"],
+  "payloadInput": ["kind"],
+  "payloadState": ["transition"],
+  "endpointState": ["endpoint_id", "epoch", "status", "tenant_id", "updated_at"],
+  "policyConfig": ["budgets", "issued_at", "policy_id", "shed", "tenant_id", "version"],
+  "auditRecord": ["action", "actor_id", "audit_id", "prev_hash", "record_hash", "recorded_at", "seq", "tenant_id"],
+  "trafficBlend": ["baseline_profile", "max_blend_ratio", "tenant_id", "version"]
+}

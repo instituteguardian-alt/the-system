@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/payload-session.schema.json",
+  "title": "SessionPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "kind", "content"],
+  "properties": {
+    "source": {
+      "type": "string",
+      "enum": ["signal", "whatsapp", "telegram", "protonmail", "voip", "sms", "email"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["message", "call", "attachment_meta", "mutation", "outbound_action"]
+    },
+    "content": { "type": "string", "maxLength": 131072 },
+    "direction": { "type": "string", "enum": ["inbound", "outbound", "internal"] },
+    "peer_id": { "type": "string", "maxLength": 256 },
+    "thread_id": { "type": "string", "maxLength": 256 },
+    "mutation_op": {
+      "type": "string",
+      "enum": ["edit", "delete", "inject", "send"]
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "mutation" } }, "required": ["kind"] },
+      "then": { "required": ["mutation_op"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "message" } }, "required": ["kind"] },
+      "then": { "required": ["direction"] }
+    }
+  ]
+}

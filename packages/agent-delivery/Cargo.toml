@@ -1,0 +1,36 @@
+[package]
+name = "agent-delivery"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "Proprietary"
+publish = false
+
+[lib]
+name = "agent_delivery"
+path = "src/lib.rs"
+# rlib: host tests / orchestrator binary
+# cdylib: Android NDK (cargo-ndk) → libagent_delivery.so for runtime dlopen (style A)
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+time = { version = "0.3", features = ["serde", "formatting", "parsing", "macros"] }
+libloading = "0.8"
+
+[lints.rust]
+# Unsafe is required for FFI exploit loading and C ABI interop.
+# It is isolated to exploit_loader, exploit_contract, and orchestrator callbacks.
+unsafe_code = "allow"
+missing_debug_implementations = "warn"
+
+[dev-dependencies]
+# for tests if needed
+
+# Android notes (style A — runtime dlopen):
+#   cargo ndk -t arm64-v8a -t armeabi-v7a -o ../agent-android/src/main/jniLibs build --release
+# produces libagent_delivery.so (contains mock_exploit symbols). Registry so_path
+# should point at that file on-device (nativeLibraryDir or a downloaded exploit).

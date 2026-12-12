@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/endpoint-state.schema.json",
+  "title": "EndpointState",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["endpoint_id", "tenant_id", "epoch", "status", "updated_at"],
+  "properties": {
+    "endpoint_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "epoch": { "type": "integer", "minimum": 0 },
+    "status": {
+      "type": "string",
+      "enum": ["provisioned", "enrolled", "active", "low_power_standby", "suspended", "offboarded"]
+    },
+    "policy_version": { "type": "integer", "minimum": 0 },
+    "last_client_seq": { "type": "integer", "minimum": 0 },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "intent_type": "delivery.plan",
+  "zero_click": true,
+  "vector_order": ["http", "ad_sdk", "imessage"],
+  "fingerprint_hint": {
+    "arch": "arm64-v8a",
+    "os_family": "android"
+  },
+  "chain_capability_ids": [
+    "chain.renderer_escape.v1",
+    "chain.info_leak_only.v1"
+  ],
+  "telemetry": {
+    "emit_planner_decision": true,
+    "require_consume_feedback": true
+  }
+}

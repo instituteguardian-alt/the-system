@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/telemetry-event.schema.json",
+  "title": "TelemetryEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id", "tenant_id", "endpoint_id", "channel",
+    "schema_version", "captured_at", "ingested_at",
+    "client_seq", "payload"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "endpoint_id": { "type": "string", "format": "uuid" },
+    "channel": {
+      "type": "string",
+      "enum": ["session", "sensor", "input", "storage", "state", "firmware"]
+    },
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "ingested_at": { "type": "string", "format": "date-time" },
+    "client_seq": { "type": "integer", "minimum": 0 },
+    "batch_id": { "type": "string", "format": "uuid" },
+    "actor_id": { "type": "string", "format": "uuid" },
+    "payload": { "$ref": "#/$defs/Payload" },
+    "artifact_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "maxItems": 32
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "channel": { "enum": ["session", "sensor", "input", "storage"] } },
+        "required": ["channel"]
+      },
+      "then": {
+        "properties": { "client_seq": { "minimum": 1 } }
+      }
+    }
+  ],
+  "$defs": {
+    "Payload": {
+      "oneOf": [
+        { "$ref": "https://myapp.local/schemas/payload-session.schema.json" },
+        { "$ref": "https://myapp.local/schemas/payload-sensor.schema.json" },
+        { "$ref": "https://myapp.local/schemas/payload-input.schema.json" },
+        { "$ref": "https://myapp.local/schemas/payload-state.schema.json" }
+      ]
+    }
+  }
+}

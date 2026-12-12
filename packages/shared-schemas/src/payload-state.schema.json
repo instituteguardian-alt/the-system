@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/payload-state.schema.json",
+  "title": "StatePayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["transition"],
+  "properties": {
+    "transition": {
+      "type": "string",
+      "enum": [
+        "low_power_enter",
+        "low_power_exit",
+        "shutdown_intercepted",
+        "action_message_mutate",
+        "action_file_inject",
+        "action_trigger_send",
+        "firmware_attest",
+        "provisioned",
+        "enrolled",
+        "rotation_applied",
+        "deletion_requested",
+        "deletion_applied",
+        "deletion_blocked_by_hold"
+      ]
+    },
+    "endpoint_id": { "type": "string", "format": "uuid" },
+    "action_id": { "type": "string", "format": "uuid" },
+    "policy_id": { "type": "string", "format": "uuid" },
+    "subject_ref": { "type": "string", "format": "uuid" },
+    "result": { "type": "string", "enum": ["authorized", "denied", "applied", "failed", "ok", "quarantined"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "transition": { "const": "low_power_enter" } }, "required": ["transition"] },
+      "then": { "required": ["endpoint_id"] }
+    },
+    {
+      "if": { "properties": { "transition": { "const": "low_power_exit" } }, "required": ["transition"] },
+      "then": { "required": ["endpoint_id"] }
+    },
+    {
+      "if": {
+        "properties": { "transition": { "enum": ["action_message_mutate", "action_file_inject", "action_trigger_send"] } },
+        "required": ["transition"]
+      },
+      "then": { "required": ["action_id", "policy_id", "result"] }
+    },
+    {
+      "if": { "properties": { "transition": { "const": "firmware_attest" } }, "required": ["transition"] },
+      "then": { "required": ["endpoint_id", "result"] }
+    }
+  ]
+}

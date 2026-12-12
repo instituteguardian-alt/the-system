@@ -1,0 +1,351 @@
+{
+  "count": 5,
+  "classes": [
+    {
+      "capability_id": "chain.renderer_escape.v1",
+      "version": "1.0.0",
+      "name": "renderer-escape",
+      "stage_pattern": "browser/renderer bug \u2192 sandbox escape \u2192 kernel",
+      "achieves": "userland code exec + kernel",
+      "stages": [
+        {
+          "stage_id": "s1",
+          "primitive_id": "prim.esc.sandbox_escape.v1",
+          "expected_outcome": "sandbox_escape",
+          "timeout_ms": 8000,
+          "data_in": [],
+          "data_out": [
+            "renderer_rw"
+          ]
+        },
+        {
+          "stage_id": "s2",
+          "primitive_id": "prim.info.kaslr_leak.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [
+            "renderer_rw"
+          ],
+          "data_out": [
+            "kbase"
+          ]
+        },
+        {
+          "stage_id": "s3",
+          "primitive_id": "prim.esc.cred_overwrite.v1",
+          "expected_outcome": "priv_esc",
+          "timeout_ms": 5000,
+          "data_in": [
+            "kbase",
+            "renderer_rw"
+          ],
+          "data_out": [
+            "root"
+          ]
+        }
+      ],
+      "preconditions": [
+        "renderer_reachable",
+        "sandbox_present"
+      ],
+      "reliability_base": 0.72,
+      "detection_surface": "medium",
+      "failure_taxonomy": [
+        "patch_mismatch",
+        "sandbox_escape_failed",
+        "kaslr_fail",
+        "cred_guard",
+        "detected"
+      ],
+      "control_surface": "togglable",
+      "category": "exploitation",
+      "telemetry": [
+        "chain.stage.start",
+        "chain.stage.end",
+        "chain.outcome",
+        "chain.reliability"
+      ],
+      "health_signal": "chain.health",
+      "target_class": "android",
+      "notes": "Primary Android chain class from Phase 4 multi-stage path"
+    },
+    {
+      "capability_id": "chain.uaf_root.v1",
+      "version": "1.0.0",
+      "name": "uaf-root",
+      "stage_pattern": "info leak \u2192 heap groom \u2192 UAF win \u2192 arbitrary R/W \u2192 cred overwrite",
+      "achieves": "kernel code exec, root",
+      "stages": [
+        {
+          "stage_id": "s1",
+          "primitive_id": "prim.info.heap_layout.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [],
+          "data_out": [
+            "layout"
+          ]
+        },
+        {
+          "stage_id": "s2",
+          "primitive_id": "prim.mem.uaf.v1",
+          "expected_outcome": "arbitrary_write",
+          "timeout_ms": 6000,
+          "data_in": [
+            "layout"
+          ],
+          "data_out": [
+            "aw"
+          ]
+        },
+        {
+          "stage_id": "s3",
+          "primitive_id": "prim.info.kaslr_leak.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [
+            "aw"
+          ],
+          "data_out": [
+            "kbase"
+          ]
+        },
+        {
+          "stage_id": "s4",
+          "primitive_id": "prim.esc.cred_overwrite.v1",
+          "expected_outcome": "priv_esc",
+          "timeout_ms": 4000,
+          "data_in": [
+            "kbase",
+            "aw"
+          ],
+          "data_out": [
+            "root"
+          ]
+        }
+      ],
+      "preconditions": [
+        "heap_groom_available",
+        "uaf_candidate"
+      ],
+      "reliability_base": 0.65,
+      "detection_surface": "medium",
+      "failure_taxonomy": [
+        "groom_failed",
+        "uaf_lost",
+        "patch_mismatch",
+        "detected"
+      ],
+      "control_surface": "togglable",
+      "category": "exploitation",
+      "telemetry": [
+        "chain.stage.start",
+        "chain.stage.end",
+        "chain.outcome",
+        "chain.reliability"
+      ],
+      "health_signal": "chain.health",
+      "target_class": "android",
+      "notes": "Requires heap framework strategies"
+    },
+    {
+      "capability_id": "chain.race_root.v1",
+      "version": "1.0.0",
+      "name": "race-root",
+      "stage_pattern": "race win \u2192 SELinux bypass \u2192 root",
+      "achieves": "kernel code exec, root",
+      "stages": [
+        {
+          "stage_id": "s1",
+          "primitive_id": "prim.conc.kernel_race.v1",
+          "expected_outcome": "code_exec",
+          "timeout_ms": 10000,
+          "data_in": [],
+          "data_out": [
+            "race_win"
+          ]
+        },
+        {
+          "stage_id": "s2",
+          "primitive_id": "prim.esc.selinux_bypass.v1",
+          "expected_outcome": "priv_esc",
+          "timeout_ms": 4000,
+          "data_in": [
+            "race_win"
+          ],
+          "data_out": [
+            "selinux_off"
+          ]
+        },
+        {
+          "stage_id": "s3",
+          "primitive_id": "prim.esc.cred_overwrite.v1",
+          "expected_outcome": "priv_esc",
+          "timeout_ms": 4000,
+          "data_in": [
+            "selinux_off"
+          ],
+          "data_out": [
+            "root"
+          ]
+        }
+      ],
+      "preconditions": [
+        "kernel_syscall_racy"
+      ],
+      "reliability_base": 0.42,
+      "detection_surface": "high",
+      "failure_taxonomy": [
+        "race_lost",
+        "selinux_strict",
+        "detected",
+        "patch_closed"
+      ],
+      "control_surface": "togglable",
+      "category": "exploitation",
+      "telemetry": [
+        "chain.stage.start",
+        "chain.stage.end",
+        "chain.outcome",
+        "chain.reliability"
+      ],
+      "health_signal": "chain.health",
+      "target_class": "android",
+      "notes": ""
+    },
+    {
+      "capability_id": "chain.type_confusion.v1",
+      "version": "1.0.0",
+      "name": "type-confusion",
+      "stage_pattern": "type confusion \u2192 arbitrary read \u2192 arbitrary write \u2192 escalation",
+      "achieves": "kernel code exec",
+      "stages": [
+        {
+          "stage_id": "s1",
+          "primitive_id": "prim.mem.type_confusion.v1",
+          "expected_outcome": "arbitrary_read",
+          "timeout_ms": 4000,
+          "data_in": [],
+          "data_out": [
+            "ar"
+          ]
+        },
+        {
+          "stage_id": "s2",
+          "primitive_id": "prim.info.kaslr_leak.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [
+            "ar"
+          ],
+          "data_out": [
+            "kbase"
+          ]
+        },
+        {
+          "stage_id": "s3",
+          "primitive_id": "prim.mem.uaf.v1",
+          "expected_outcome": "arbitrary_write",
+          "timeout_ms": 5000,
+          "data_in": [
+            "ar",
+            "kbase"
+          ],
+          "data_out": [
+            "aw"
+          ]
+        },
+        {
+          "stage_id": "s4",
+          "primitive_id": "prim.esc.cred_overwrite.v1",
+          "expected_outcome": "priv_esc",
+          "timeout_ms": 4000,
+          "data_in": [
+            "aw",
+            "kbase"
+          ],
+          "data_out": [
+            "root"
+          ]
+        }
+      ],
+      "preconditions": [
+        "confused_object_reachable"
+      ],
+      "reliability_base": 0.58,
+      "detection_surface": "medium",
+      "failure_taxonomy": [
+        "type_check_hardened",
+        "layout_changed",
+        "detected"
+      ],
+      "control_surface": "togglable",
+      "category": "exploitation",
+      "telemetry": [
+        "chain.stage.start",
+        "chain.stage.end",
+        "chain.outcome",
+        "chain.reliability"
+      ],
+      "health_signal": "chain.health",
+      "target_class": "android",
+      "notes": ""
+    },
+    {
+      "capability_id": "chain.info_leak_only.v1",
+      "version": "1.0.0",
+      "name": "info-leak-only",
+      "stage_pattern": "leak primitive \u2192 ASLR/KASLR defeat",
+      "achieves": "enabler for other chains",
+      "stages": [
+        {
+          "stage_id": "s1",
+          "primitive_id": "prim.info.kaslr_leak.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [],
+          "data_out": [
+            "kbase"
+          ]
+        },
+        {
+          "stage_id": "s2",
+          "primitive_id": "prim.info.vtable_leak.v1",
+          "expected_outcome": "info_leak",
+          "timeout_ms": 3000,
+          "data_in": [],
+          "data_out": [
+            "vtable"
+          ]
+        }
+      ],
+      "preconditions": [
+        "leak_primitive_path"
+      ],
+      "reliability_base": 0.78,
+      "detection_surface": "low",
+      "failure_taxonomy": [
+        "leak_patched",
+        "noise"
+      ],
+      "control_surface": "togglable",
+      "category": "exploitation",
+      "telemetry": [
+        "chain.stage.start",
+        "chain.stage.end",
+        "chain.outcome",
+        "chain.reliability"
+      ],
+      "health_signal": "chain.health",
+      "target_class": "android",
+      "notes": "Enabler; often composed before UAF/race classes"
+    }
+  ],
+  "ids": [
+    "chain.renderer_escape.v1",
+    "chain.uaf_root.v1",
+    "chain.race_root.v1",
+    "chain.type_confusion.v1",
+    "chain.info_leak_only.v1"
+  ]
+}

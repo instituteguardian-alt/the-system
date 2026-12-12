@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/policy-config.schema.json",
+  "title": "PolicyConfig",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_id", "tenant_id", "version", "issued_at", "budgets", "shed"],
+  "properties": {
+    "policy_id": { "type": "string", "format": "uuid" },
+    "tenant_id": { "type": "string", "format": "uuid" },
+    "version": { "type": "integer", "minimum": 1 },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes_per_day", "events_per_hour"],
+      "properties": {
+        "bytes_per_day": { "type": "integer", "minimum": 0 },
+        "events_per_hour": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "shed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["critical", "high", "normal", "low"],
+      "properties": {
+        "critical": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "high": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "normal": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "low": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "allowed_channels": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["session", "sensor", "input", "storage", "state", "firmware"] },
+      "uniqueItems": true
+    },
+    "actions_enabled": { "type": "boolean", "default": false }
+  }
+}

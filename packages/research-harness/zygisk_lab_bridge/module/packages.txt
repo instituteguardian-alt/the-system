@@ -1,0 +1,5 @@
+# One package name per line to receive the companion SO.
+# Example (research devices only):
+# org.telegram.messenger
+# com.whatsapp
+# org.thoughtcrime.securesms

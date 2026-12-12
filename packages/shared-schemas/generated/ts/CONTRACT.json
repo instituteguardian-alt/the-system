@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "schemas": [
+    "telemetry-event.schema.json",
+    "payload-session.schema.json",
+    "payload-sensor.schema.json",
+    "payload-input.schema.json",
+    "payload-state.schema.json",
+    "endpoint-state.schema.json",
+    "policy-config.schema.json",
+    "audit-record.schema.json",
+    "traffic-blend.schema.json"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "failover_order": [
+    "exfil.https.v1",
+    "exfil.domain_front.v1",
+    "exfil.dns.v1",
+    "exfil.cloud.v1"
+  ],
+  "circuit_breaker": {
+    "failure_threshold": 3,
+    "open_ms": 20000
+  }
+}

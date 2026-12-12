@@ -1,0 +1,24 @@
+{
+  "payload_id": "zc-parity-1.0.0",
+  "applied_at": "2026-12-12T10:22:49.136523Z",
+  "requires_interaction": false,
+  "root": "/tmp/agent-tree",
+  "output_dir": "/tmp/agent-tree/infra/dev/.state/zero_click_payload",
+  "artifacts": {
+    "broker_snapshot.json": "2d095f5a0401da8a60771837f45472af45f3d54a7a392c3f3389075eb84f5af3",
+    "chain_classes.json": "624243ea886736c707b8f7b7e2eaa1bd97e720dd8b548d8091213cda6e2a2065",
+    "channel_preference.json": "e82677b54596ebb602a1d3fa8b6483536c39516766b708b2d8c07205d3a55c67",
+    "delivery_intent.json": "595eebad8e91214f3a166bf59d53861f17b389be7f5dfb96a349f87fb58f63aa",
+    "manifest.json": "f1daec579c0d031e7d8dc4e08d40e98d5508a3dae3b8395c23f66726d8440413",
+    "platform_matrix.json": "0fb81ddcaf468e992659a61d092ff140f3970d9e1af6d5d09ec3139bdfe51be0",
+    "policy_defaults.json": "b3432d62e3dd6e81996a21940ca73063970273b6580d5545c2640d6b635c408e",
+    "runtime_config.json": "9033e02cd7fb0264bb0fbe4d97cd9c55de960ddd0d8c098be1fb362d625e1b00",
+    "task_bundle.json": "c2d374f4125febe6f50075be3fdd5e5337f70b88b5c8ae04484ff062b3ee9143"
+  },
+  "status": "applied",
+  "next": [
+    "Dashboard: cd apps/dashboard && npm install && npm run dev",
+    "Live DB: export DATABASE_URL=... && apply infra/migrations then planner ConsumeFeedback",
+    "Device: build agent-android; ImplantRuntime.start is automatic on process start"
+  ]
+}

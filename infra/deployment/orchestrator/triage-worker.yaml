@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: triage-worker-config
+  namespace: myapp
+data:
+  HEALTH_ADDR: ":8081"
+  OUTBOX_BATCH: "200"
+  OUTBOX_INTERVAL_MS: "1000"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triage-worker
+  namespace: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: triage-worker
+  template:
+    metadata:
+      labels:
+        app: triage-worker
+    spec:
+      containers:
+        - name: triage-worker
+          image: ghcr.io/myapp/triage-worker:latest
+          ports:
+            - containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: triage-worker-config
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: app-db-dsn
+                  key: DATABASE_URL
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8081
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          securityContext:
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: triage-retention
+  namespace: myapp
+spec:
+  schedule: "17 3 * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: retention
+              image: ghcr.io/myapp/triage-worker:latest
+              command: ["/usr/local/bin/worker", "-retention-once"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: app-db-dsn
+                      key: DATABASE_URL

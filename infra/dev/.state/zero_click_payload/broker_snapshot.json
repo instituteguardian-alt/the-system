@@ -1,0 +1,251 @@
+{
+  "metrics": [
+    {
+      "name": "chain.coverage.active_count",
+      "value": 3.0
+    },
+    {
+      "name": "chain.coverage.weight",
+      "value": 2.25
+    },
+    {
+      "name": "patch.gap.band",
+      "value": 3.0,
+      "labels": {
+        "band": "<7d"
+      }
+    },
+    {
+      "name": "patch.gap.band",
+      "value": 4.0,
+      "labels": {
+        "band": "7-30d"
+      }
+    },
+    {
+      "name": "patch.gap.band",
+      "value": 3.0,
+      "labels": {
+        "band": "30-90d"
+      }
+    },
+    {
+      "name": "patch.gap.band",
+      "value": 2.0,
+      "labels": {
+        "band": ">90d"
+      }
+    }
+  ],
+  "coverage": {
+    "generated_at": "2026-12-12T10:22:48.984519Z",
+    "active_chains": 3,
+    "total_coverage_weight": 2.25,
+    "stage_coverage": {
+      "renderer": 3,
+      "escape": 2,
+      "kernel": 1,
+      "persistence": 1
+    },
+    "chains": [
+      {
+        "chain_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee1",
+        "name": "renderer-escape-kernel-v1",
+        "stages": [
+          "renderer",
+          "escape",
+          "kernel"
+        ],
+        "primitives": [
+          "prim-renderer-uaf-01",
+          "prim-escape-cve-02",
+          "prim-kernel-rw-03"
+        ],
+        "target_vendors": [
+          "google",
+          "samsung"
+        ],
+        "required_arch": [
+          "arm64"
+        ],
+        "min_patch_level": "stale",
+        "reliability": 0.72,
+        "detection_notes": "low detection on webview path; avoid chrome 120+",
+        "coverage_weight": 1.0,
+        "status": "active",
+        "registered_at": "2026-12-12T10:22:48.978633Z"
+      },
+      {
+        "chain_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee2",
+        "name": "renderer-only-fallback",
+        "stages": [
+          "renderer"
+        ],
+        "primitives": [
+          "prim-renderer-uaf-01"
+        ],
+        "target_vendors": [
+          "google",
+          "samsung",
+          "oem-x"
+        ],
+        "required_arch": [
+          "arm64",
+          "arm"
+        ],
+        "min_patch_level": "recent",
+        "reliability": 0.45,
+        "detection_notes": "no kernel; limited residency",
+        "coverage_weight": 0.4,
+        "status": "active",
+        "registered_at": "2026-12-12T10:22:48.978648Z"
+      },
+      {
+        "chain_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee3",
+        "name": "renderer-escape-persist-v2",
+        "stages": [
+          "renderer",
+          "escape",
+          "persistence"
+        ],
+        "primitives": [
+          "prim-renderer-uaf-01",
+          "prim-escape-cve-02",
+          "prim-persist-04"
+        ],
+        "target_vendors": [
+          "google"
+        ],
+        "required_arch": [
+          "arm64"
+        ],
+        "min_patch_level": "stale",
+        "reliability": 0.66,
+        "detection_notes": "persistence via native bridge; soft-reboot resilient",
+        "coverage_weight": 0.85,
+        "status": "active",
+        "registered_at": "2026-12-12T10:22:48.978653Z"
+      }
+    ]
+  },
+  "patch_gap": {
+    "generated_at": "2026-12-12T10:22:48.984667Z",
+    "total": 12,
+    "bands": {
+      "<7d": 3,
+      "7-30d": 4,
+      "30-90d": 3,
+      ">90d": 2
+    },
+    "records": [
+      {
+        "build_id": "25e7ffe7e0a5",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-01T00:00:00Z",
+        "patched_at": "2026-09-04T00:00:00Z",
+        "latency_days": 3.0,
+        "severity": "critical"
+      },
+      {
+        "build_id": "92c6628c80f0",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-04T00:00:00Z",
+        "patched_at": "2026-09-16T00:00:00Z",
+        "latency_days": 12.0,
+        "severity": "high"
+      },
+      {
+        "build_id": "2f25b69e3f3b",
+        "vendor": "samsung",
+        "os_family": "android",
+        "disclosed_at": "2026-09-07T00:00:00Z",
+        "patched_at": "2026-10-22T00:00:00Z",
+        "latency_days": 45.0,
+        "severity": "high"
+      },
+      {
+        "build_id": "f78dcf178a87",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-10T00:00:00Z",
+        "patched_at": "2026-09-15T00:00:00Z",
+        "latency_days": 5.0,
+        "severity": "critical"
+      },
+      {
+        "build_id": "b6cdaebaf1da",
+        "vendor": "oem-x",
+        "os_family": "android",
+        "disclosed_at": "2026-09-13T00:00:00Z",
+        "patched_at": "2027-01-01T00:00:00Z",
+        "latency_days": 110.0,
+        "severity": "medium"
+      },
+      {
+        "build_id": "779f9a2f9dde",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-16T00:00:00Z",
+        "patched_at": "2026-10-08T00:00:00Z",
+        "latency_days": 22.0,
+        "severity": "high"
+      },
+      {
+        "build_id": "b29a0d7c8747",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-19T00:00:00Z",
+        "patched_at": "2026-09-27T00:00:00Z",
+        "latency_days": 8.0,
+        "severity": "critical"
+      },
+      {
+        "build_id": "cd28e209579f",
+        "vendor": "samsung",
+        "os_family": "android",
+        "disclosed_at": "2026-09-22T00:00:00Z",
+        "patched_at": "2026-11-28T00:00:00Z",
+        "latency_days": 67.0,
+        "severity": "medium"
+      },
+      {
+        "build_id": "f87d8a20f047",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-09-25T00:00:00Z",
+        "patched_at": "2026-09-27T00:00:00Z",
+        "latency_days": 2.0,
+        "severity": "critical"
+      },
+      {
+        "build_id": "8359b3bd5d04",
+        "vendor": "oem-y",
+        "os_family": "android",
+        "disclosed_at": "2026-09-28T00:00:00Z",
+        "patched_at": "2027-01-01T00:00:00Z",
+        "latency_days": 95.0,
+        "severity": "low"
+      },
+      {
+        "build_id": "81014c9a1dab",
+        "vendor": "google",
+        "os_family": "android",
+        "disclosed_at": "2026-10-01T00:00:00Z",
+        "patched_at": "2026-10-19T00:00:00Z",
+        "latency_days": 18.0,
+        "severity": "high"
+      },
+      {
+        "build_id": "71138575ff02",
+        "vendor": "samsung",
+        "os_family": "android",
+        "disclosed_at": "2026-10-04T00:00:00Z",
+        "patched_at": "2026-11-13T00:00:00Z",
+        "latency_days": 40.0,
+        "severity": "medium"
+      }
+    ]
+  }
+}

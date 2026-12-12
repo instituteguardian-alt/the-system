@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myapp.local/schemas/payload-sensor.schema.json",
+  "title": "SensorPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sensor", "kind"],
+  "properties": {
+    "sensor": {
+      "type": "string",
+      "enum": ["camera", "microphone", "gps", "wifi_scan", "cell_tower"]
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["still", "frame", "audio", "fix", "scan", "tower"]
+    },
+    "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+    "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+    "accuracy_m": { "type": "number", "minimum": 0 },
+    "duration_ms": { "type": "integer", "minimum": 0 },
+    "indicator_suppressed": { "type": "boolean" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "sensor": { "const": "gps" } }, "required": ["sensor"] },
+      "then": { "required": ["latitude", "longitude"] }
+    },
+    {
+      "if": { "properties": { "sensor": { "const": "camera" } }, "required": ["sensor"] },
+      "then": { "required": ["kind"] }
+    },
+    {
+      "if": { "properties": { "sensor": { "const": "microphone" } }, "required": ["sensor"] },
+      "then": { "required": ["duration_ms"] }
+    }
+  ]
+}

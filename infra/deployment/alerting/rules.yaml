@@ -1,0 +1,41 @@
+# Alerting rules — Phase 6 operational maturity
+
+groups:
+  - name: feedback_loop
+    rules:
+      - alert: FeedbackLoopStalled
+        expr: feedback_loop_results_arrived > 0 AND feedback_loop_results_consumed == 0
+        for: 15m
+        labels:
+          severity: high
+        annotations:
+          summary: "Feedback loop stalled"
+          runbook: "runbooks/feedback-loop-stalled.md"
+
+      - alert: FeedbackLoopLagging
+        expr: feedback_loop_lag_seconds > 300
+        for: 10m
+        labels:
+          severity: medium
+        annotations:
+          summary: "Feedback consumption lagging arrivals"
+
+  - name: delivery
+    rules:
+      - alert: VectorSuccessRateLow
+        expr: vector_health_success_rate < 0.2
+        for: 15m
+        labels:
+          severity: medium
+        annotations:
+          summary: "Vector success rate below 20%"
+
+  - name: implant
+    rules:
+      - alert: ResidencyLossSpike
+        expr: increase(implant_residency_lost[30m]) > 5
+        for: 5m
+        labels:
+          severity: high
+        annotations:
+          summary: "Implant residency loss spike"

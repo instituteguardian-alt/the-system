@@ -1,0 +1,15 @@
+# Android NDK targets for cargo-ndk / cross builds of the cdylib.
+# cargo-ndk sets the linker automatically when invoked as:
+#   cargo ndk -t arm64-v8a -t armeabi-v7a -o <jniLibs> build --release
+#
+# Manual builds still need ANDROID_NDK_HOME and a matching linker path.
+
+[build]
+# Prefer explicit target selection; do not force a default host target.
+
+[target.aarch64-linux-android]
+# cargo-ndk overrides linker; this is a fallback for plain cargo + NDK.
+# linker = "aarch64-linux-android21-clang"
+
+[target.armv7-linux-androideabi]
+# linker = "armv7a-linux-androideabi21-clang"
