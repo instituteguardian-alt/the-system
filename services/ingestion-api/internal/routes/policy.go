@@ -86,10 +86,10 @@ func (h *PolicyHandler) Issue(w http.ResponseWriter, r *http.Request) {
 
 	var policyID uuid.UUID
 	err = tx.QueryRow(ctx, `
-		INSERT INTO policies (tenant_id, version, body, signature_b64, issued_by)
-		VALUES ($1, $2, $3, $4, $5)
-		RETURNING id`,
-		actor.TenantID, req.Version, body, sig, actor.ID).Scan(&policyID)
+                INSERT INTO policies (id, tenant_id, version, body, signature_b64, issued_by)
+                VALUES ($1, $2, $3, $4, $5, $6)
+                RETURNING id`,
+                uuid.New(), actor.TenantID, req.Version, body, sig, actor.ID).Scan(&policyID)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "insert policy")
 		return

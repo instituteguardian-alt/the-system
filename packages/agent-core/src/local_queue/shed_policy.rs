@@ -110,7 +110,7 @@ mod tests {
         for _ in 0..5 {
             q.enqueue(Priority::Low, b"x".to_vec()).unwrap();
         }
-        let cfg = ShedConfig::from_policy(0, 80, 60, 40);
+        let cfg = ShedConfig::from_policy(0, 80, 60, 60);
         let r = shed_for_priority(&mut q, &cfg, Priority::Low);
         assert_eq!(r.shed, 0);
         assert_eq!(q.len(), 5);

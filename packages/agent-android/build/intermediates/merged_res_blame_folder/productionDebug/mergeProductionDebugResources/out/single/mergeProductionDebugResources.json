@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "com.myapp.agent-productionDebug-31:/xml_accessibility_plaintext_service.xml.flat",
+        "source": "com.myapp.agent-main-33:/xml/accessibility_plaintext_service.xml"
+    }
+]

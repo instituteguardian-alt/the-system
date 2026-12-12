@@ -39,7 +39,10 @@ func (d *Dispatcher) Dispatch(ctx context.Context, intentID uuid.UUID, v planner
 		// messaging, hardware for baseband, ad network for ad_sdk). They
 		// record the attempt and return a structured error the orchestrator
 		// treats as "vector not available on this deployment".
-		return d.record(ctx, intentID, v, "unsupported", "vector requires platform integration")
+		if err := d.record(ctx, intentID, v, "unsupported", "vector requires platform integration"); err != nil {
+			return err
+		}
+		return fmt.Errorf("vector %q unsupported on this deployment", v.Kind)
 	default:
 		return fmt.Errorf("unknown vector kind %q", v.Kind)
 	}

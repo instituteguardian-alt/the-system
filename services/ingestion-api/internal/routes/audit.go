@@ -19,6 +19,22 @@ import (
 
 const auditGenesisHash = "0000000000000000000000000000000000000000000000000000000000000000"
 
+// canonicalJSON returns a compact, deterministic JSON representation.
+// Both insertAuditRecord and AuditHandler.Verify hash this canonical form
+// so the DB's jsonb normalization (whitespace, key ordering) doesn't
+// produce different hashes on read-back.
+func canonicalJSON(raw []byte) []byte {
+	var v any
+	if err := json.Unmarshal(raw, &v); err != nil {
+		return raw
+	}
+	out, err := json.Marshal(v)
+	if err != nil {
+		return raw
+	}
+	return out
+}
+
 func insertAuditRecord(
 	ctx context.Context,
 	tx pgx.Tx,
@@ -44,15 +60,23 @@ func insertAuditRecord(
 	}
 
 	seq := prevSeq + 1
-	recorded := time.Now().UTC()
+	recorded := time.Now().UTC().Truncate(time.Microsecond)
 
 	// The canonical hash covers the stable fields plus the detail. actor may be
 	// zero (system) for enrollment; that's part of the hashed material.
+	// Match Verify's formatting: NULL columns are hashed as empty strings.
+	var actorStr, subjectStr string
+	if actorID != uuid.Nil {
+		actorStr = actorID.String()
+	}
+	if subject != uuid.Nil {
+		subjectStr = subject.String()
+	}
 	h := sha256.New()
 	fmt.Fprintf(h, "%s|%s|%s|%d|%s|%s|%s|%s",
 		tenantID.String(), prevHash, action.String(), seq,
-		recorded.Format(time.RFC3339Nano), actorID.String(), subject.String(),
-		string(detail),
+		recorded.Format(time.RFC3339Nano), actorStr, subjectStr,
+		string(canonicalJSON(detail)),
 	)
 	sum := h.Sum(nil)
 	recordHash := hex.EncodeToString(sum)
@@ -182,6 +206,7 @@ func (h *AuditHandler) Verify(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusInternalServerError, "scan")
 			return
 		}
+		recorded = recorded.UTC()
 		if prevHash != expectedPrev {
 			broken = append(broken, seq)
 		}
@@ -196,7 +221,7 @@ func (h *AuditHandler) Verify(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(hsh, "%s|%s|%s|%d|%s|%s|%s|%s",
 			actor.TenantID.String(), prevHash, action.String(), seq,
 			recorded.Format(time.RFC3339Nano), actorStr, subjectStr,
-			string(detail),
+			string(canonicalJSON(detail)),
 		)
 		if got := hex.EncodeToString(hsh.Sum(nil)); got != recordHash {
 			broken = append(broken, seq)

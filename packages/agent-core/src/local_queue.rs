@@ -2,6 +2,8 @@ use std::collections::VecDeque;
 
 use crate::error::QueueError;
 
+pub mod shed_policy;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Priority {
     Critical = 0,
@@ -301,7 +303,7 @@ mod tests {
         q.enqueue(Priority::Normal, b"12345".to_vec()).unwrap();
         q.enqueue(Priority::Normal, b"12345".to_vec()).unwrap();
         let err = q.enqueue(Priority::Normal, b"12345".to_vec()).unwrap_err();
-        assert!(matches!(err, QueueError::Full { .. }));
+        assert!(matches!(err, QueueError::BytesFull { .. }));
     }
 
     #[test]

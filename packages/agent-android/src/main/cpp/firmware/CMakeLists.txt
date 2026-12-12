@@ -74,7 +74,7 @@ add_library(firmware STATIC
   ${FW_TARGET_SOURCES}
 )
 target_include_directories(firmware PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_compile_definitions(firmware PUBLIC "FW_TARGET_${FW_TARGET}=1")
+target_compile_definitions(firmware PRIVATE "FW_TARGET_${FW_TARGET}=1")
 
 # Host unit tests are optional and not built under the Android NDK app path.
 if(NOT ANDROID AND NOT FW_ANDROID_APP_BUILD AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/CMakeLists.txt")

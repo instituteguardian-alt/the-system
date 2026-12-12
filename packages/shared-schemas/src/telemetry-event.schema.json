@@ -44,10 +44,10 @@
   "$defs": {
     "Payload": {
       "oneOf": [
-        { "$ref": "https://myapp.local/schemas/payload-session.schema.json" },
-        { "$ref": "https://myapp.local/schemas/payload-sensor.schema.json" },
-        { "$ref": "https://myapp.local/schemas/payload-input.schema.json" },
-        { "$ref": "https://myapp.local/schemas/payload-state.schema.json" }
+        { "$ref": "./src/payload-session.schema.json" },
+        { "$ref": "./src/payload-sensor.schema.json" },
+        { "$ref": "./src/payload-input.schema.json" },
+        { "$ref": "./src/payload-state.schema.json" }
       ]
     }
   }

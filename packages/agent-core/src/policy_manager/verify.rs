@@ -140,7 +140,11 @@ mod tests {
     #[test]
     fn wrong_key_fails_signature() {
         let trust = trust_root();
-        let other = SigningKey::generate(&mut rand_core::OsRng);
+        let other = {
+            let mut sk = [0u8; 32];
+            rand_core::RngCore::fill_bytes(&mut rand_core::OsRng, &mut sk);
+            SigningKey::from_bytes(&sk)
+        };
         let mut env = signed_policy(&trust, 1, OffsetDateTime::now_utc());
         sign(&mut env, &other).unwrap();
         let err = verify_signature(&env, &trust).unwrap_err();

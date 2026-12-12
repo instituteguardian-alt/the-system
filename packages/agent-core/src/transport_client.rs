@@ -5,6 +5,8 @@ use crate::error::TransportError;
 use crate::local_queue::QueuedRecord;
 use crate::transport_client::idempotency::{IdempotencyKey, IdempotencyStore, DEFAULT_BATCH_TTL};
 
+pub mod idempotency;
+
 #[derive(Debug, Clone)]
 pub struct BatchRequest {
     pub idempotency_key: IdempotencyKey,

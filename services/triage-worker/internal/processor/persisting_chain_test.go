@@ -13,8 +13,8 @@ func TestPersistingChainWritesEventAndAudit(t *testing.T) {
 	ctx := context.Background()
 	var tenantID uuid.UUID
 	if err := pool.QueryRow(ctx,
-		`INSERT INTO tenants (name, status) VALUES ($1,'active') RETURNING id`,
-		"t-"+uuid.NewString()).Scan(&tenantID); err != nil {
+		`INSERT INTO tenants (id, name, status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "t-"+uuid.NewString()).Scan(&tenantID); err != nil {
 		t.Fatalf("seed tenant: %v", err)
 	}
 

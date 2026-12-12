@@ -99,12 +99,12 @@ func (h *EnrollmentHandler) Create(w http.ResponseWriter, r *http.Request) {
 	var endpointID uuid.UUID
 	var epoch int64
 	err = tx.QueryRow(ctx, `
-		INSERT INTO endpoints (tenant_id, status, epoch, policy_version, last_client_seq,
-		                       device_model, os_version, public_key_b64, enrolled_at)
-		VALUES ($1, 'enrolled', 1, 0, 0, $2, $3, $4, now())
-		RETURNING id, epoch`,
-		req.TenantID, req.DeviceModel, req.OSVersion, req.PublicKeyB64,
-	).Scan(&endpointID, &epoch)
+                INSERT INTO endpoints (id, tenant_id, status, epoch, policy_version, last_client_seq,
+                                       device_model, os_version, public_key_b64, enrolled_at)
+                VALUES ($1, $2, 'enrolled', 1, 0, 0, $3, $4, $5, now())
+                RETURNING id, epoch`,
+                uuid.New(), req.TenantID, req.DeviceModel, req.OSVersion, req.PublicKeyB64,
+        ).Scan(&endpointID, &epoch)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "insert endpoint")
 		return

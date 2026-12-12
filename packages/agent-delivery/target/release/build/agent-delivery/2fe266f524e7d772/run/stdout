@@ -1,0 +1,1 @@
+cargo:rerun-if-changed=include/myapp_exploit.h

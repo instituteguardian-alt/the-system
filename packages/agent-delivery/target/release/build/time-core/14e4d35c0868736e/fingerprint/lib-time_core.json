@@ -1,0 +1,1 @@
+{"rustc":11801783704926852642,"features":"[]","declared_features":"[\"large-dates\"]","target":10582047573009931897,"profile":465292736771361155,"path":17847552406998156556,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/build/time-core/14e4d35c0868736e/fingerprint/dep-lib-time_core","fingerprint":"mtime"}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}

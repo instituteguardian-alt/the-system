@@ -19,10 +19,10 @@ typedef enum {
 } fw_result_t;
 
 typedef enum {
-    FW_TARGET_UNKNOWN = 0,
-    FW_TARGET_T1_QUALCOMM = 1,
-    FW_TARGET_T2_MEDIATEK = 2,
-    FW_TARGET_T3_EXYNOS = 3,
+    FW_TGT_UNKNOWN = 0,
+    FW_TGT_T1_QUALCOMM = 1,
+    FW_TGT_T2_MEDIATEK = 2,
+    FW_TGT_T3_EXYNOS = 3,
 } fw_target_t;
 
 const char *fw_result_str(fw_result_t r);

@@ -1,20 +1,20 @@
 package com.myapp.agent
 
 import android.content.Context
-import android.uwb.UwbManager
 
 /**
- * D7 UWB ranging. The UWB stack is gated behind an active ranging session
- * with an authorized peer; without one it returns an empty result.
+ * D7 UWB ranging.
+ *
+ * The public Android SDK does not expose `android.uwb.UwbManager` or
+ * `Context.UWB_SERVICE` (both are `@SystemApi`). A public app cannot
+ * instantiate a UWB ranging session without system-level privileges.
+ *
+ * This stub returns an empty result, preserving the class interface so
+ * callers compile. A future implementation using `androidx.core.uwb`
+ * (with an appropriate device + permissions) can replace the body.
  */
-class UwbRanging(private val context: Context) {
+class UwbRanging(@Suppress("UNUSED_PARAMETER") private val context: Context) {
     data class RangingSample(val peerId: String, val distanceCm: Int)
 
-    fun sample(): Result<List<RangingSample>> = runCatching {
-        val mgr = context.getSystemService(Context.UWB_SERVICE) as? UwbManager
-            ?: return@runCatching emptyList()
-        @Suppress("UNUSED_VARIABLE")
-        val adapter = mgr.adapterState()
-        emptyList()
-    }
+    fun sample(): Result<List<RangingSample>> = Result.success(emptyList())
 }

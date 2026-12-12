@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 )
 
 func TestEd25519SignerRoundTrip(t *testing.T) {
@@ -117,25 +118,15 @@ func TestMeshPivotRecorderRoundTrip(t *testing.T) {
 }
 
 func seedEndpointFull(t *testing.T, pool interface {
-	QueryRow(ctx context.Context, sql string, args ...any) interface {
-		Scan(dest ...any) error
-	}
+	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
 }, tenant uuid.UUID) uuid.UUID {
 	t.Helper()
-	// Use concrete pool below via type assertion.
-	type scanner interface{ Scan(dest ...any) error }
-	type poolLike interface {
-		QueryRow(ctx context.Context, sql string, args ...any) scanner
-	}
-	pl, ok := pool.(poolLike)
-	if !ok {
-		t.Fatalf("need pool-like, got %T", pool)
-	}
 	var id uuid.UUID
-	row := pl.QueryRow(context.Background(), `
-		INSERT INTO endpoints (tenant_id, status, epoch, policy_version, last_client_seq,
-		                       device_model, os_version, public_key_b64, enrolled_at)
-		VALUES ($1,'active',1,0,0,'T','1','x',now()) RETURNING id`, tenant)
+	row := pool.QueryRow(context.Background(), `
+		INSERT INTO endpoints (id, tenant_id, status, epoch, policy_version, last_client_seq,
+                                       device_model, os_version, public_key_b64, enrolled_at)
+                VALUES ($1, $2, 'active', 1, 0, 0, 'T', '1', 'x', now()) RETURNING id`,
+                uuid.New(), tenant)
 	if err := row.Scan(&id); err != nil {
 		t.Fatalf("seed: %v", err)
 	}

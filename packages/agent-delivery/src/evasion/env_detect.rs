@@ -52,7 +52,7 @@ impl Probes for DefaultProbes {
         Path::new("/proc/self/status").exists()
             && std::fs::read_to_string("/proc/self/status")
                 .map(|s| s.lines().any(|l| {
-                    l.starts_with("TracerPid:") && !l.ends_with('\t0') && !l.ends_with(" 0")
+                    l.starts_with("TracerPid:") && !l.ends_with("\t0") && !l.ends_with(" 0")
                 }))
                 .unwrap_or(false)
     }
@@ -201,4 +201,4 @@ mod tests {
         assert_eq!(r.signals.len(), 3);
     }
 }
-6. Real-time passive monitoring with configurable scheduling
+// 6. Real-time passive monitoring with configurable scheduling

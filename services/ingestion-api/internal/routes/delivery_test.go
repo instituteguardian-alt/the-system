@@ -116,7 +116,7 @@ func TestPostC2StoresFeedback(t *testing.T) {
 	}
 }
 
-func req(t *testing.T, tenant uuid.UUID) *httptest.Request {
+func req(t *testing.T, tenant uuid.UUID) *http.Request {
 	t.Helper()
 	_ = tenant
 	return httptest.NewRequest(http.MethodGet, "/", nil)

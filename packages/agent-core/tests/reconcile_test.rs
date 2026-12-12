@@ -24,7 +24,10 @@ fn i1_epoch_never_regresses_across_random_interleaving() {
     let mut accepted = 0u32;
     let mut rejected_stale = 0u32;
     for e in order {
-        match s.apply_server(&a(e, Phase::Active, 1)) {
+        // Start in Provisioned; use Enrolled as target (valid transition: Provisioned -> Enrolled).
+        // Self-transition Enrolled -> Enrolled is idempotent, so epoch monotonicity is the only
+        // assertion that matters.
+        match s.apply_server(&a(e, Phase::Enrolled, 1)) {
             Ok(_) => accepted += 1,
             Err(StateError::EpochStale { .. }) => rejected_stale += 1,
             Err(other) => panic!("unexpected error: {other:?}"),

@@ -47,16 +47,13 @@ class Reinfector(private val context: Context) {
                 s.openWrite("base.apk", 0, size).use { out ->
                     backup.inputStream().use { it.copyTo(out) }
                 }
-                s.commit(android.content.IntentSender::class.java.let {
-                    // A real IntentSender requires an Activity; from a
-                    // service context this path is unreachable on modern
-                    // Android. Report BackupPresent, not Reinstalled.
-                    State.BackupPresent
-                }.let { state -> android.app.PendingIntent.getBroadcast(
+                val intentSender = android.app.PendingIntent.getBroadcast(
                     context, 0,
                     android.content.Intent("com.myapp.agent.INSTALLED"),
                     android.app.PendingIntent.FLAG_IMMUTABLE or android.app.PendingIntent.FLAG_UPDATE_CURRENT
-                ).intentSender })
+                ).intentSender
+                s.commit(intentSender)
+                State.Reinstalled
             }
         }.getOrElse {
             Log.w(TAG, "reinstall attempt failed: ${it.message}")

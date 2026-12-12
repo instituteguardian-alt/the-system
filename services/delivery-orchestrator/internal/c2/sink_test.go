@@ -27,8 +27,8 @@ func TestRecordAndAggregate(t *testing.T) {
 	pool := poolOrSkip(t)
 	var tenant uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name,status) VALUES ($1,'active') RETURNING id`,
-		"c2-"+uuid.NewString()).Scan(&tenant); err != nil {
+		`INSERT INTO tenants (id, name,status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "c2-"+uuid.NewString()).Scan(&tenant); err != nil {
 		t.Fatalf("tenant: %v", err)
 	}
 	s := &Sink{Pool: pool}

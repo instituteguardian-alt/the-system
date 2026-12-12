@@ -170,4 +170,4 @@ func (h *DeliveryRegistryHandler) Retire(w http.ResponseWriter, r *http.Request)
 
 // Ensure pgx is referenced even if a future refactor removes the Query use.
 var _ = pgx.ErrNoRows
-3. Dashboard: kill-switch policy editor (per-tenant TTL)
+// 3. Dashboard: kill-switch policy editor (per-tenant TTL)

@@ -2,11 +2,11 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum DeliveryError {
-    #[error("load {path}: {source}")]
-    Load { path: String, source: String },
+    #[error("load {path}: {detail}")]
+    Load { path: String, detail: String },
 
-    #[error("missing symbol {symbol}: {source}")]
-    Symbol { symbol: String, source: String },
+    #[error("missing symbol {symbol}: {detail}")]
+    Symbol { symbol: String, detail: String },
 
     #[error("ABI mismatch: expected major {expected_major}, got {got_major}")]
     AbiMismatch {

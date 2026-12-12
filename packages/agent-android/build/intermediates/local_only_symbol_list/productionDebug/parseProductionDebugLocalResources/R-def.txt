@@ -1,0 +1,9 @@
+R_DEF: Internal format may change without notice
+local
+string a11y_plaintext_description
+string agent_channel_name
+string agent_notification_text
+string agent_notification_title
+string app_name
+style Theme.MyAppAgent
+xml accessibility_plaintext_service

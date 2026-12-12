@@ -1,0 +1,15 @@
+# ninja log v5
+2	106	1797084764171859080	CMakeFiles/agent_delivery.dir/firmware/reattest_jni.c.o	5c24873afd56c190
+110	250	1797084764315859087	CMakeFiles/agent_delivery.dir/delivery_jni.c.o	4d12576ba4478293
+2	316	1797084764379859090	CMakeFiles/agent_delivery.dir/env_detect_jni.c.o	1f990587f3baee24
+251	387	1797084764454859094	CMakeFiles/agent_delivery.dir/deadman_jni.c.o	d957efaf0588e360
+317	411	1797084764477859095	firmware/CMakeFiles/firmware.dir/firmware_common.c.o	af664e06f003d619
+412	480	1797084764543859098	firmware/CMakeFiles/firmware.dir/reattest_bridge.c.o	1254a9755c8fdb95
+388	492	1797084764556859098	firmware/CMakeFiles/firmware.dir/secure_enclave_persistence.c.o	dc2cf006a1b2514b
+492	597	1797084764655859103	firmware/CMakeFiles/firmware.dir/baseband_persistence_qualcomm.c.o	b47606650c66808b
+481	608	1797084764667859103	firmware/CMakeFiles/firmware.dir/abl_persistence.c.o	7e8236b5b9f6d732
+602	728	1797084764789859109	firmware/CMakeFiles/firmware.dir/firmware_signing_qualcomm.c.o	e04d7d7313dc2ef2
+728	758	1797084764819859111	firmware/libfirmware.a	ae76f27ffbe9c4c1
+758	840	1797084764903859114	/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libagent_delivery.so	b1da2808b1225444
+0	2186	1797084766245859177	CMakeFiles/native_buffer.dir/native_buffer.cpp.o	af7a489cc356d37e
+2206	2237	1797084766303859179	/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libnative_buffer.so	a9b4f73338dd7cee

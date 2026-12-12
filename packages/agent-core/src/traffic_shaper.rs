@@ -36,9 +36,10 @@ pub struct TrafficShaper {
 
 impl TrafficShaper {
     pub fn new(cfg: ShapeConfig) -> Self {
+        let tokens = cfg.max_bytes_per_sec;
         Self {
             cfg,
-            tokens: cfg.max_bytes_per_sec,
+            tokens,
             last_refill: std::time::Instant::now(),
         }
     }
@@ -64,7 +65,7 @@ impl TrafficShaper {
 
         if want < self.cfg.min_batch_bytes {
             let deficit = (self.cfg.min_batch_bytes - want) as u64;
-            let delay_ms = deficit * 1000 / self.cfg.max_bytes_per_sec.max(1);
+            let delay_ms = (deficit * 1000 / self.cfg.max_bytes_per_sec.max(1)).max(1);
             return ShapeDecision {
                 batch_bytes: 0,
                 delay: Duration::from_millis(delay_ms),

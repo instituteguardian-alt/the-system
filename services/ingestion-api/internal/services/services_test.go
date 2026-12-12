@@ -10,7 +10,6 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/myapp/ingestion-api/internal/db"
 )
 
 func poolOrSkip(t *testing.T) *pgxpool.Pool {
@@ -24,8 +23,16 @@ func poolOrSkip(t *testing.T) *pgxpool.Pool {
 		t.Fatalf("pool: %v", err)
 	}
 	t.Cleanup(pool.Close)
-	if err := db.Run(context.Background(), pool, nil); err != nil {
-		t.Fatalf("migrate: %v", err)
+	// Migrations are owned by triage-worker / infra/migrations (see cmd/api/main.go).
+	// Verify the schema is present, not apply it.
+	var n int
+	if err := pool.QueryRow(context.Background(),
+		`SELECT COUNT(*) FROM information_schema.tables
+		  WHERE table_schema = 'public' AND table_name IN ('tenants','outbox','audit_logs')`).Scan(&n); err != nil {
+		t.Fatalf("schema check: %v", err)
+	}
+	if n != 3 {
+		t.Fatalf("schema not migrated: expected tenants/outbox/audit_logs, found %d/3 tables", n)
 	}
 	return pool
 }
@@ -34,8 +41,8 @@ func seedTenant(t *testing.T, pool *pgxpool.Pool) uuid.UUID {
 	t.Helper()
 	var id uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name, status) VALUES ($1,'active') RETURNING id`,
-		"t-"+uuid.NewString()).Scan(&id); err != nil {
+		`INSERT INTO tenants (id, name, status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "t-"+uuid.NewString()).Scan(&id); err != nil {
 		t.Fatalf("seed tenant: %v", err)
 	}
 	return id
@@ -151,15 +158,16 @@ func TestPostgresIdempotencyStore(t *testing.T) {
 	ctx := context.Background()
 	s := NewPostgresIdempotencyStore(pool)
 
+	tenant := seedTenant(t, pool)
 	key := "test-" + uuid.NewString()
 	batchID := uuid.New()
-	if _, found, err := s.Lookup(ctx, key); err != nil || found {
+	if _, found, err := s.Lookup(ctx, tenant, key); err != nil || found {
 		t.Fatalf("prelookup: found=%v err=%v", found, err)
 	}
-	if err := s.Store(ctx, key, batchID, time.Hour); err != nil {
+	if err := s.Store(ctx, tenant, key, batchID, time.Hour); err != nil {
 		t.Fatalf("store: %v", err)
 	}
-	got, found, err := s.Lookup(ctx, key)
+	got, found, err := s.Lookup(ctx, tenant, key)
 	if err != nil || !found || got != batchID {
 		t.Fatalf("lookup: got=%v found=%v err=%v", got, found, err)
 	}
@@ -167,7 +175,7 @@ func TestPostgresIdempotencyStore(t *testing.T) {
 
 func TestS3CompatibleStoreAgainstHttptest(t *testing.T) {
 	// Verify path construction only, not the remote server.
-	s := NewS3CompatibleStore("http://example.test", "bucket", "ak", "sk")
+	_ = NewS3CompatibleStore("http://example.test", "bucket", "ak", "sk")
 	if got := escapeKey("artifacts/tenant/a b"); got == "" {
 		t.Fatalf("escapeKey empty")
 	}

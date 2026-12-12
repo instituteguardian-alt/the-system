@@ -34,10 +34,10 @@ class AgentForegroundService : Service() {
         bridge = TelemetryCollectorBridge(this)
         keepalive = SubsystemKeepalive(this)
         controller = PowerAndStandbyController(this)
-        eventDriven = EventDrivenCollector(this) { channel, json ->
+        eventDriven = EventDrivenCollector(this, listOf<(String, String) -> Unit> { channel, json ->
             Log.d(TAG, "event $channel: ${json.take(120)}")
             bridge.forwardRealtime(org.json.JSONObject(json))
-        }.also { it.start() }
+        }).also { it.start() }
         startForeground(NOTIF_ID, buildNotification())
         // Start delivery host service
         runCatching {

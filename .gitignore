@@ -1,0 +1,65 @@
+
+# Generated dependencies and build artifacts
+node_modules/
+**/node_modules/
+**/bin/
+*.apk
+*.aab
+*.class
+*.jar
+*.bak
+
+# Dependencies
+node_modules/
+
+# Next.js generated output
+.next/
+**/.next/
+
+# Compiled binaries and build output
+**/bin/
+**/build/
+
+# Backup files
+*.bak
+
+# Android generated packages
+*.apk
+*.aab
+EOFcat >> .gitignore <<'EOF'
+
+# Dependencies
+node_modules/
+
+# Next.js generated output
+.next/
+**/.next/
+
+# Compiled binaries and build output
+**/bin/
+**/build/
+
+# Backup files
+*.bak
+
+# Android generated packages
+*.apk
+*.aab
+
+# Dependencies
+node_modules/
+
+# Next.js generated output
+.next/
+**/.next/
+
+# Compiled binaries and build output
+**/bin/
+**/build/
+
+# Backup files
+*.bak
+
+# Android generated packages
+*.apk
+*.aab

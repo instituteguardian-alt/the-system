@@ -34,8 +34,8 @@ func seedTenant(t *testing.T, pool *pgxpool.Pool) uuid.UUID {
 	t.Helper()
 	var id uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name, status) VALUES ($1,'active') RETURNING id`,
-		"t-"+uuid.NewString()).Scan(&id); err != nil {
+		`INSERT INTO tenants (id, name, status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "t-"+uuid.NewString()).Scan(&id); err != nil {
 		t.Fatalf("seed tenant: %v", err)
 	}
 	return id
@@ -60,10 +60,12 @@ func TestTelemetryConsumerDrainsOutbox(t *testing.T) {
 	tenant := seedTenant(t, pool)
 	eventID := uuid.New()
 	insertOutbox(t, pool, tenant, eventID, map[string]any{
-		"event_id":  eventID,
-		"tenant_id": tenant,
-		"channel":   "session",
-		"payload":   json.RawMessage(`{"source":"signal","kind":"message"}`),
+		"event_id":       eventID,
+		"tenant_id":      tenant,
+		"channel":        "session",
+		"schema_version": 1,
+		"captured_at":    time.Now().UTC().Format(time.RFC3339),
+		"payload":        json.RawMessage(`{"source":"signal","kind":"message"}`),
 	})
 
 	c := NewTelemetryConsumer(pool, nil)

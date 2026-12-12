@@ -1,0 +1,7 @@
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/CMakeFiles/native_buffer.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/CMakeFiles/agent_delivery.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/CMakeFiles/edit_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/firmware/CMakeFiles/firmware.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/firmware/CMakeFiles/edit_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/firmware/CMakeFiles/rebuild_cache.dir

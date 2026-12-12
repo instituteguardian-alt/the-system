@@ -19,9 +19,9 @@ const char *fw_result_str(fw_result_t r) {
 
 const char *fw_target_str(fw_target_t t) {
     switch (t) {
-        case FW_TARGET_T1_QUALCOMM: return "T1_QUALCOMM";
-        case FW_TARGET_T2_MEDIATEK: return "T2_MEDIATEK";
-        case FW_TARGET_T3_EXYNOS: return "T3_EXYNOS";
+        case FW_TGT_T1_QUALCOMM: return "T1_QUALCOMM";
+        case FW_TGT_T2_MEDIATEK: return "T2_MEDIATEK";
+        case FW_TGT_T3_EXYNOS: return "T3_EXYNOS";
         default: return "UNKNOWN";
     }
 }

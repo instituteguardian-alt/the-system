@@ -13,9 +13,13 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/myapp/ingestion-api/internal/db"
 	"github.com/myapp/ingestion-api/internal/middleware"
 )
+
+// fakeVerifier is a no-op AttestationVerifier for tests.
+type fakeVerifier struct{}
+
+func (fakeVerifier) Verify(_ context.Context, _ uuid.UUID, _ string) error { return nil }
 
 func poolOrSkip(t *testing.T) *pgxpool.Pool {
 	t.Helper()
@@ -28,28 +32,28 @@ func poolOrSkip(t *testing.T) *pgxpool.Pool {
 		t.Fatalf("pool: %v", err)
 	}
 	t.Cleanup(pool.Close)
-	if err := db.Run(context.Background(), pool, nil); err != nil {
-		t.Fatalf("migrate: %v", err)
+	// Migrations are owned by triage-worker / infra/migrations (see cmd/api/main.go).
+	// Verify the schema is present, not apply it.
+	var n int
+	if err := pool.QueryRow(context.Background(),
+		`SELECT COUNT(*) FROM information_schema.tables
+		  WHERE table_schema = 'public' AND table_name IN ('tenants','outbox','audit_logs')`).Scan(&n); err != nil {
+		t.Fatalf("schema check: %v", err)
+	}
+	if n != 3 {
+		t.Fatalf("schema not migrated: expected tenants/outbox/audit_logs, found %d/3 tables", n)
 	}
 	return pool
 }
 
 func withActor(r *http.Request, tenant uuid.UUID) *http.Request {
-	return r.WithContext(context.WithValue(context.Background(), middlewareKey(), middleware.Actor{
-		ID: uuid.New(), TenantID: tenant, Roles: []string{middleware.RoleAdmin},
-	}))
+	return r.WithContext(middleware.WithActorForTestContext(tenant, []string{middleware.RoleAdmin}))
 }
-
-func middlewareKey() any { return actorKeySentinel }
-
-type sentinel struct{}
-
-var actorKeySentinel = &sentinel{}
 
 func TestEnrollmentCreatesEndpoint(t *testing.T) {
 	pool := poolOrSkip(t)
 	tenant := seedTenant(t, pool)
-	h := &EnrollmentHandler{Pool: pool}
+	h := &EnrollmentHandler{Pool: pool, Verifier: fakeVerifier{}}
 
 	body, _ := json.Marshal(EnrollmentRequest{
 		TenantID: tenant, Attestation: "att", PublicKeyB64: "pk", DeviceModel: "Pixel", OSVersion: "14",
@@ -71,7 +75,7 @@ func TestEnrollmentCreatesEndpoint(t *testing.T) {
 
 func TestEnrollmentRejectsUnknownTenant(t *testing.T) {
 	pool := poolOrSkip(t)
-	h := &EnrollmentHandler{Pool: pool}
+	h := &EnrollmentHandler{Pool: pool, Verifier: fakeVerifier{}}
 	body, _ := json.Marshal(EnrollmentRequest{
 		TenantID: uuid.New(), Attestation: "att", PublicKeyB64: "pk",
 	})
@@ -85,7 +89,7 @@ func TestEnrollmentRejectsUnknownTenant(t *testing.T) {
 func TestTelemetryAcceptsAndRejectsCrossTenant(t *testing.T) {
 	pool := poolOrSkip(t)
 	tenant := seedTenant(t, pool)
-	h := &EnrollmentHandler{Pool: pool}
+	h := &EnrollmentHandler{Pool: pool, Verifier: fakeVerifier{}}
 	rec := httptest.NewRecorder()
 	body, _ := json.Marshal(EnrollmentRequest{TenantID: tenant, Attestation: "x", PublicKeyB64: "x"})
 	h.Create(rec, httptest.NewRequest(http.MethodPost, "/v1/enrollments", bytes.NewReader(body)))
@@ -134,7 +138,7 @@ func TestTelemetryAcceptsAndRejectsCrossTenant(t *testing.T) {
 func TestTelemetryIdempotentBatch(t *testing.T) {
 	pool := poolOrSkip(t)
 	tenant := seedTenant(t, pool)
-	h := &EnrollmentHandler{Pool: pool}
+	h := &EnrollmentHandler{Pool: pool, Verifier: fakeVerifier{}}
 	rec := httptest.NewRecorder()
 	body, _ := json.Marshal(EnrollmentRequest{TenantID: tenant, Attestation: "x", PublicKeyB64: "x"})
 	h.Create(rec, httptest.NewRequest(http.MethodPost, "/v1/enrollments", bytes.NewReader(body)))
@@ -186,8 +190,8 @@ func seedTenant(t *testing.T, pool *pgxpool.Pool) uuid.UUID {
 	t.Helper()
 	var id uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name, status) VALUES ($1,'active') RETURNING id`,
-		"t-"+uuid.NewString()).Scan(&id); err != nil {
+		`INSERT INTO tenants (id, name, status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "t-"+uuid.NewString()).Scan(&id); err != nil {
 		t.Fatalf("seed tenant: %v", err)
 	}
 	return id
@@ -207,4 +211,25 @@ func (m *memIdem) Lookup(_ context.Context, key string) (uuid.UUID, bool, error)
 func (m *memIdem) Store(_ context.Context, key string, id uuid.UUID, _ time.Duration) error {
 	m.m[key] = id
 	return nil
+}
+
+// seedPolicy inserts a policies row with the given actions_enabled flag.
+// CreateIntent reads (body->>'actions_enabled')::boolean, ordered by version DESC.
+func seedPolicy(t *testing.T, pool *pgxpool.Pool, tenant uuid.UUID, actionsEnabled bool) uuid.UUID {
+	t.Helper()
+	var id uuid.UUID
+	body := `{"actions_enabled": ` + boolJSON(actionsEnabled) + `}`
+	if err := pool.QueryRow(context.Background(), `
+		INSERT INTO policies (id, tenant_id, version, body, signature_b64, issued_by)
+		VALUES ($1, $2, 1, $3::jsonb, 'c2VlZC1zaWduYXR1cmU=', $4)
+		RETURNING id`,
+		uuid.New(), tenant, body, tenant).Scan(&id); err != nil {
+		t.Fatalf("seed policy: %v", err)
+	}
+	return id
+}
+
+func boolJSON(b bool) string {
+	if b { return "true" }
+	return "false"
 }

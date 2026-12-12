@@ -63,34 +63,34 @@ fw_result_t fw_reattest_collect(fw_attestation_t *out) {
     fill_hardware(g_hw, sizeof(g_hw));
 
 #if defined(FW_TARGET_T1_QUALCOMM)
-    out->target = FW_TARGET_T1_QUALCOMM;
+    out->target = FW_TGT_T1_QUALCOMM;
     fill_version(g_baseband, sizeof(g_baseband), "hexagon-qc");
     fill_bootloader(g_bootloader, sizeof(g_bootloader), "abl-qc");
 #elif defined(FW_TARGET_T2_MEDIATEK)
-    out->target = FW_TARGET_T2_MEDIATEK;
+    out->target = FW_TGT_T2_MEDIATEK;
     fill_version(g_baseband, sizeof(g_baseband), "dimensity-mtk");
     fill_bootloader(g_bootloader, sizeof(g_bootloader), "abl-mtk");
 #elif defined(FW_TARGET_T3_EXYNOS)
-    out->target = FW_TARGET_T3_EXYNOS;
+    out->target = FW_TGT_T3_EXYNOS;
     fill_version(g_baseband, sizeof(g_baseband), "exynos-cp");
     fill_bootloader(g_bootloader, sizeof(g_bootloader), "uefi-exynos");
 #else
     /* Host / app build: detect from hardware prop when possible */
     if (strstr(g_hw, "qcom") || strstr(g_hw, "msm") || strstr(g_hw, "sm8")) {
-        out->target = FW_TARGET_T1_QUALCOMM;
+        out->target = FW_TGT_T1_QUALCOMM;
         fill_version(g_baseband, sizeof(g_baseband), "hexagon-qc");
         fill_bootloader(g_bootloader, sizeof(g_bootloader), "abl-qc");
     } else if (strstr(g_hw, "mt") || strstr(g_hw, "mediatek")) {
-        out->target = FW_TARGET_T2_MEDIATEK;
+        out->target = FW_TGT_T2_MEDIATEK;
         fill_version(g_baseband, sizeof(g_baseband), "dimensity-mtk");
         fill_bootloader(g_bootloader, sizeof(g_bootloader), "abl-mtk");
     } else if (strstr(g_hw, "exynos") || strstr(g_hw, "s5e")) {
-        out->target = FW_TARGET_T3_EXYNOS;
+        out->target = FW_TGT_T3_EXYNOS;
         fill_version(g_baseband, sizeof(g_baseband), "exynos-cp");
         fill_bootloader(g_bootloader, sizeof(g_bootloader), "uefi-exynos");
     } else {
         /* Soft fallback for emulator / host tests */
-        out->target = FW_TARGET_T1_QUALCOMM;
+        out->target = FW_TGT_T1_QUALCOMM;
         fill_version(g_baseband, sizeof(g_baseband), "host-sim");
         fill_bootloader(g_bootloader, sizeof(g_bootloader), "host-sim");
     }

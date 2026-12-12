@@ -1,0 +1,40 @@
+{
+  "buildFiles": [
+    "/workspaces/the-system/packages/agent-android/src/main/cpp/CMakeLists.txt",
+    "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "native_buffer::@6890427a1f51a3e7e1df": {
+      "artifactName": "native_buffer",
+      "abi": "armeabi-v7a",
+      "output": "/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libnative_buffer.so",
+      "runtimeFiles": []
+    },
+    "firmware::@6803ff53fabcca0f8fe3": {
+      "artifactName": "firmware",
+      "abi": "armeabi-v7a",
+      "output": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/firmware/libfirmware.a",
+      "runtimeFiles": []
+    },
+    "agent_delivery::@6890427a1f51a3e7e1df": {
+      "artifactName": "agent_delivery",
+      "abi": "armeabi-v7a",
+      "output": "/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libagent_delivery.so",
+      "runtimeFiles": []
+    }
+  }
+}

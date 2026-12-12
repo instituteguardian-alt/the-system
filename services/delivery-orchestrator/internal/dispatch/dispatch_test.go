@@ -31,15 +31,15 @@ func seedIntent(t *testing.T, pool *pgxpool.Pool) uuid.UUID {
 	t.Helper()
 	var tenant, endpoint uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name,status) VALUES ($1,'active') RETURNING id`,
-		"d-"+uuid.NewString()).Scan(&tenant); err != nil {
+		`INSERT INTO tenants (id, name,status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "d-"+uuid.NewString()).Scan(&tenant); err != nil {
 		t.Fatalf("tenant: %v", err)
 	}
 	if err := pool.QueryRow(context.Background(), `
-		INSERT INTO endpoints (tenant_id,status,epoch,policy_version,last_client_seq,
-		                       device_model,os_version,public_key_b64,enrolled_at)
-		VALUES ($1,'active',1,0,0,'T','1','x',now()) RETURNING id`,
-		tenant).Scan(&endpoint); err != nil {
+		INSERT INTO endpoints (id, tenant_id,status,epoch,policy_version,last_client_seq,
+					       device_model,os_version,public_key_b64,enrolled_at)
+				VALUES ($1, $2, 'active', 1, 0, 0, 'T', '1', 'x', now()) RETURNING id`,
+				uuid.New(), tenant).Scan(&endpoint); err != nil {
 		t.Fatalf("endpoint: %v", err)
 	}
 	var intent uuid.UUID

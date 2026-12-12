@@ -1,0 +1,2 @@
+/workspaces/the-system/packages/agent-android/src/main/cpp/CMakeLists.txt
+/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/CMakeLists.txt

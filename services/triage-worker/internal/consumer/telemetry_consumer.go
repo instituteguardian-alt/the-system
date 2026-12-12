@@ -106,7 +106,7 @@ func (c *TelemetryConsumer) DrainOnce(ctx context.Context) error {
 			TenantID: env.TenantID,
 			EventID:  env.EventID,
 			Channel:  env.Channel,
-			Payload:  env.Payload,
+			Payload:  r.Payload,
 		}); err != nil {
 			if c.Logger != nil {
 				c.Logger.Warn("process", "outbox", r.OutboxID, "err", err)

@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -22,8 +23,8 @@ type TelemetryHandler struct {
 }
 
 type IdempotencyStore interface {
-	Lookup(ctx interface{ Done() <-chan struct{} }, key string) (uuid.UUID, bool, error)
-	Store(ctx interface{ Done() <-chan struct{} }, key string, batchID uuid.UUID, ttl time.Duration) error
+	Lookup(ctx context.Context, key string) (uuid.UUID, bool, error)
+	Store(ctx context.Context, key string, batchID uuid.UUID, ttl time.Duration) error
 }
 
 type OutboxWriter interface {
@@ -120,6 +121,10 @@ func (h *TelemetryHandler) Ingest(w http.ResponseWriter, r *http.Request) {
 				EventID: "", Status: 400, Reason: "invalid event json",
 			})
 			continue
+		}
+
+		if ev.ArtifactRefs == nil {
+			ev.ArtifactRefs = []uuid.UUID{}
 		}
 
 		if ev.EventID == uuid.Nil {

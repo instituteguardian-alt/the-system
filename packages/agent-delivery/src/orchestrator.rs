@@ -8,7 +8,7 @@
 //! The orchestrator only executes a decision already made and audited.
 
 use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
@@ -32,7 +32,7 @@ pub struct DeliveryIntent {
     pub vector: DeliveryVector,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct TargetFingerprint {
     pub os_build: String,
     pub app_version: String,
@@ -72,9 +72,9 @@ impl DeliveryVector {
     pub fn handle(&self) -> i64 {
         match self {
             DeliveryVector::Http { .. } => 0,
-            DeliveryVector::IMessage { h } => *h,
-            DeliveryVector::WhatsApp { h } => *h,
-            DeliveryVector::Baseband { h } => *h,
+            DeliveryVector::IMessage { handle } => *handle,
+            DeliveryVector::WhatsApp { handle } => *handle,
+            DeliveryVector::Baseband { handle } => *handle,
             DeliveryVector::AdSdk { .. } => 0,
         }
     }
@@ -112,7 +112,24 @@ impl ExploitRegistry {
 
 /// The orchestrator. Holds a registry and the sink; no mutable state during a
 /// delivery, so it is safe to share behind an `Arc`.
-#[derive(Debug)]
+/// A raw pointer whose target is an FFI-owned `int` flag. The pointer is
+/// only ever dereferenced to write `1` on cancellation; the FFI side
+/// guarantees the memory is live for the exploit's duration, which outlives
+/// the watcher thread. The `Send` impl is therefore sound: the pointer is
+/// sent to the watcher thread but never aliased mutably elsewhere after spawn.
+#[derive(Clone, Copy)]
+struct SendPtr<T>(*mut T);
+unsafe impl<T> Send for SendPtr<T> {}
+
+impl<T: Copy> SendPtr<T> {
+    /// # Safety
+    /// Caller must guarantee the pointer is valid for the lifetime of the
+    /// target and that no other thread holds a mutable reference to it.
+    unsafe fn set(&self, val: T) {
+        *self.0 = val;
+    }
+}
+
 pub struct Orchestrator {
     registry: ExploitRegistry,
     sink: Arc<dyn DeliverySink>,
@@ -146,7 +163,7 @@ impl Orchestrator {
             arch: cstring(&intent.fingerprint.arch),
             vendor: cstring(&intent.fingerprint.vendor),
             vector_kind: cstring(intent.vector.kind()),
-            vector_handle: intent.vector.handle(),
+            vector_handle: intent.vector.handle() as isize,
             cancel_flag: Box::new(0),
             user: std::ptr::null_mut(),
         };
@@ -194,11 +211,11 @@ impl Orchestrator {
             // flip even if it never checks it (defense in depth).
             let cancel_for_thread = Arc::clone(&cancel);
             let cancel_flag_ptr_for_thread =
-                ctx.cancel_flag.as_ref() as *const _ as *mut std::os::raw::c_int;
+                SendPtr(ctx.cancel_flag.as_ref() as *const _ as *mut std::os::raw::c_int);
             let watcher = std::thread::spawn(move || {
                 loop {
                     if cancel_for_thread.load(Ordering::SeqCst) {
-                        unsafe { *cancel_flag_ptr_for_thread = 1; }
+                        unsafe { cancel_flag_ptr_for_thread.set(1); }
                         return;
                     }
                     std::thread::sleep(std::time::Duration::from_millis(50));

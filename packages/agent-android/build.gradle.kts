@@ -51,7 +51,7 @@ android {
         create("production") {
             dimension = "channel"
             buildConfigField("boolean", "RESEARCH_INJECTION", "false")
-            buildConfigField("String", "LAB_BRIDGE_SECRET", ""unset"")
+            buildConfigField("String", "LAB_BRIDGE_SECRET", "\"unset\"")
         }
         create("research") {
             dimension = "channel"
@@ -60,7 +60,7 @@ android {
             buildConfigField("boolean", "RESEARCH_INJECTION", "true")
             // Override at build time: -PLAB_BRIDGE_SECRET=...
             val labSecret = (project.findProperty("LAB_BRIDGE_SECRET") as String?) ?: "unset"
-            buildConfigField("String", "LAB_BRIDGE_SECRET", ""$labSecret"")
+            buildConfigField("String", "LAB_BRIDGE_SECRET", "\"$labSecret\"")
         }
     }
 
@@ -175,7 +175,7 @@ tasks.register("cargoNdkExploits") {
         }
         crates.forEach { crateDir ->
             logger.lifecycle("cargo-ndk exploit: ${crateDir.name}")
-            exec {
+            providers.exec {
                 workingDir = crateDir
                 commandLine(
                     "cargo", "ndk",
@@ -184,7 +184,7 @@ tasks.register("cargoNdkExploits") {
                     "-o", outDir.absolutePath,
                     "build", "--release",
                 )
-            }
+            }.result.get().assertNormalExitValue()
             // Stage per-ABI copies under assets/exploits/<abi>/<libname>.so
             listOf("arm64-v8a", "armeabi-v7a").forEach { abi ->
                 val abiOut = outDir.resolve(abi)

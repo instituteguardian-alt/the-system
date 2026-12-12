@@ -9,4 +9,4 @@ CREATE TABLE IF NOT EXISTS deadman_policies (
 );
 
 COMMIT;
-4. Agent: fetch the deadman TTL from the server
+-- 4. Agent: fetch the deadman TTL from the server

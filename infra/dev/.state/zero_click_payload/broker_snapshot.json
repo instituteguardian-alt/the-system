@@ -38,7 +38,7 @@
     }
   ],
   "coverage": {
-    "generated_at": "2026-12-12T10:22:48.984519Z",
+    "generated_at": "2026-12-12T11:07:08.169749Z",
     "active_chains": 3,
     "total_coverage_weight": 2.25,
     "stage_coverage": {
@@ -73,7 +73,7 @@
         "detection_notes": "low detection on webview path; avoid chrome 120+",
         "coverage_weight": 1.0,
         "status": "active",
-        "registered_at": "2026-12-12T10:22:48.978633Z"
+        "registered_at": "2026-12-12T11:07:08.166228Z"
       },
       {
         "chain_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee2",
@@ -98,7 +98,7 @@
         "detection_notes": "no kernel; limited residency",
         "coverage_weight": 0.4,
         "status": "active",
-        "registered_at": "2026-12-12T10:22:48.978648Z"
+        "registered_at": "2026-12-12T11:07:08.166245Z"
       },
       {
         "chain_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeee3",
@@ -124,12 +124,12 @@
         "detection_notes": "persistence via native bridge; soft-reboot resilient",
         "coverage_weight": 0.85,
         "status": "active",
-        "registered_at": "2026-12-12T10:22:48.978653Z"
+        "registered_at": "2026-12-12T11:07:08.166251Z"
       }
     ]
   },
   "patch_gap": {
-    "generated_at": "2026-12-12T10:22:48.984667Z",
+    "generated_at": "2026-12-12T11:07:08.169915Z",
     "total": 12,
     "bands": {
       "<7d": 3,

@@ -1,5 +1,7 @@
 import { InjectionControlPanel } from "@/components/InjectionControlPanel";
 
+export const dynamic = "force-dynamic";
+
 export default function InjectionPage() {
   return (
     <div>

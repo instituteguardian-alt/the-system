@@ -1,0 +1,7 @@
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/CMakeFiles/native_buffer.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/CMakeFiles/agent_delivery.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/CMakeFiles/edit_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/CMakeFiles/rebuild_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/firmware/CMakeFiles/firmware.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/firmware/CMakeFiles/edit_cache.dir
+/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a/firmware/CMakeFiles/rebuild_cache.dir

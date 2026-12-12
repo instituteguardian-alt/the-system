@@ -266,7 +266,7 @@ mux.Handle("POST /v1/actions", middleware.Auth(s.tokens)(
 	mux.Handle("PUT /v1/deadman", middleware.Auth(s.tokens)(
 		middleware.RBAC(middleware.RBACPolicy{
 			http.MethodPut: {middleware.RoleAdmin},
-		})(middleware.TenantScope("")(http.HandlerFunc(dm.Upsert)))))
+		})(middleware.TenantScope("")(http.HandlerFunc(dm.Save)))))
 
 	// Mesh pivots (dashboard called unregistered endpoint)
 	mux.Handle("GET /v1/mesh/pivots", middleware.Auth(s.tokens)(

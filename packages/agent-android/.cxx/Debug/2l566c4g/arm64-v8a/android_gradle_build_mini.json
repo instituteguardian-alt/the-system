@@ -1,0 +1,40 @@
+{
+  "buildFiles": [
+    "/workspaces/the-system/packages/agent-android/src/main/cpp/CMakeLists.txt",
+    "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/codespace/android-sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "native_buffer::@6890427a1f51a3e7e1df": {
+      "artifactName": "native_buffer",
+      "abi": "arm64-v8a",
+      "output": "/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/arm64-v8a/libnative_buffer.so",
+      "runtimeFiles": []
+    },
+    "firmware::@6803ff53fabcca0f8fe3": {
+      "artifactName": "firmware",
+      "abi": "arm64-v8a",
+      "output": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a/firmware/libfirmware.a",
+      "runtimeFiles": []
+    },
+    "agent_delivery::@6890427a1f51a3e7e1df": {
+      "artifactName": "agent_delivery",
+      "abi": "arm64-v8a",
+      "output": "/workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/arm64-v8a/libagent_delivery.so",
+      "runtimeFiles": []
+    }
+  }
+}

@@ -1,0 +1,19 @@
+ninja: Entering directory `/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a'
+[1/14] Building C object CMakeFiles/agent_delivery.dir/firmware/reattest_jni.c.o
+[2/14] Building C object CMakeFiles/agent_delivery.dir/delivery_jni.c.o
+[3/14] Building C object CMakeFiles/agent_delivery.dir/env_detect_jni.c.o
+[4/14] Building C object CMakeFiles/agent_delivery.dir/deadman_jni.c.o
+[5/14] Building C object firmware/CMakeFiles/firmware.dir/firmware_common.c.o
+[6/14] Building C object firmware/CMakeFiles/firmware.dir/reattest_bridge.c.o
+[7/14] Building C object firmware/CMakeFiles/firmware.dir/secure_enclave_persistence.c.o
+[8/14] Building C object firmware/CMakeFiles/firmware.dir/baseband_persistence_qualcomm.c.o
+[9/14] Building C object firmware/CMakeFiles/firmware.dir/abl_persistence.c.o
+[10/14] Building C object firmware/CMakeFiles/firmware.dir/firmware_signing_qualcomm.c.o
+[11/14] Linking C static library firmware/libfirmware.a
+[12/14] Linking C shared library /workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libagent_delivery.so
+[13/14] Building CXX object CMakeFiles/native_buffer.dir/native_buffer.cpp.o
+/workspaces/the-system/packages/agent-android/src/main/cpp/native_buffer.cpp:12:23: warning: unused variable 'kTag' [-Wunused-const-variable]
+   12 | constexpr const char *kTag = "native_buffer";
+      |                       ^~~~
+1 warning generated.
+[14/14] Linking CXX shared library /workspaces/the-system/packages/agent-android/build/intermediates/cxx/Debug/2l566c4g/obj/armeabi-v7a/libnative_buffer.so

@@ -7,9 +7,9 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	"time"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5"
 
 	"github.com/myapp/ingestion-api/internal/middleware"
 )
@@ -77,32 +77,17 @@ func TestArtifactRejectedByScanner(t *testing.T) {
 }
 
 func seedEndpoint(t *testing.T, pool interface {
-	QueryRow(ctx context.Context, sql string, args ...any) interface {
-		Scan(dest ...any) error
-	}
+	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
 }, tenant uuid.UUID) uuid.UUID {
 	t.Helper()
-	// Fall back to a plain pool since interface shims get unwieldy; the caller
-	// passes *pgxpool.Pool in practice.
-	type rowScanner = interface{ Scan(dest ...any) error }
-	_ = rowScanner(nil)
-
-	// direct assertion is clearer than a shim
-	type poolLike interface {
-		QueryRow(ctx context.Context, sql string, args ...any) rowScanner
-	}
-	pl, ok := pool.(poolLike)
-	if !ok {
-		t.Fatalf("seedEndpoint needs a pool-like; got %T", pool)
-	}
 	var id uuid.UUID
-	row := pl.QueryRow(context.Background(), `
-		INSERT INTO endpoints (tenant_id, status, epoch, policy_version, last_client_seq,
-		                       device_model, os_version, public_key_b64, enrolled_at)
-		VALUES ($1,'active',1,0,0,'Test','1','x',now()) RETURNING id`, tenant)
+	row := pool.QueryRow(context.Background(), `
+		INSERT INTO endpoints (id, tenant_id, status, epoch, policy_version, last_client_seq,
+                                       device_model, os_version, public_key_b64, enrolled_at)
+                VALUES ($1, $2, 'active', 1, 0, 0, 'Test', '1', 'x', now()) RETURNING id`,
+                uuid.New(), tenant)
 	if err := row.Scan(&id); err != nil {
 		t.Fatalf("seed endpoint: %v", err)
 	}
-	_ = time.Now()
 	return id
 }

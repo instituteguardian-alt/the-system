@@ -1,6 +1,7 @@
 package routes
 
 import (
+	"context"
 	"bytes"
 	"encoding/json"
 	"net/http"
@@ -14,7 +15,7 @@ import (
 
 type fakeSigner struct{}
 
-func (fakeSigner) Sign(_ interface{ Done() <-chan struct{} }, _ uuid.UUID, _ int64, _ []byte) (string, error) {
+func (fakeSigner) Sign(_ context.Context, _ uuid.UUID, _ int64, _ []byte) (string, error) {
 	return "sig", nil
 }
 

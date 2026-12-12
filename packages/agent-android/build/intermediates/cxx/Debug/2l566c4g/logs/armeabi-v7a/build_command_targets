@@ -1,0 +1,5 @@
+/home/codespace/android-sdk/cmake/3.22.1/bin/ninja \
+  -C \
+  /workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/armeabi-v7a \
+  agent_delivery \
+  native_buffer

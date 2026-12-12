@@ -27,8 +27,8 @@ func seedTenant(t *testing.T, pool *pgxpool.Pool) uuid.UUID {
 	t.Helper()
 	var id uuid.UUID
 	if err := pool.QueryRow(context.Background(),
-		`INSERT INTO tenants (name, status) VALUES ($1,'active') RETURNING id`,
-		"dp-"+uuid.NewString()).Scan(&id); err != nil {
+		`INSERT INTO tenants (id, name, status) VALUES ($1, $2, 'active') RETURNING id`,
+		uuid.New(), "dp-"+uuid.NewString()).Scan(&id); err != nil {
 		t.Fatalf("tenant: %v", err)
 	}
 	return id
@@ -38,10 +38,10 @@ func seedEndpoint(t *testing.T, pool *pgxpool.Pool, tenant uuid.UUID, status str
 	t.Helper()
 	var id uuid.UUID
 	if err := pool.QueryRow(context.Background(), `
-		INSERT INTO endpoints (tenant_id, status, epoch, policy_version, last_client_seq,
-		                       device_model, os_version, public_key_b64, enrolled_at)
-		VALUES ($1,$2,1,0,0,'T','1','x',now()) RETURNING id`,
-		tenant, status).Scan(&id); err != nil {
+		INSERT INTO endpoints (id, tenant_id, status, epoch, policy_version, last_client_seq,
+					       device_model, os_version, public_key_b64, enrolled_at)
+				VALUES ($1,$2,$3,1,0,0,'T','1','x',now()) RETURNING id`,
+				uuid.New(), tenant, status).Scan(&id); err != nil {
 		t.Fatalf("endpoint: %v", err)
 	}
 	return id
@@ -51,8 +51,9 @@ func seedPolicy(t *testing.T, pool *pgxpool.Pool, tenant uuid.UUID, actions bool
 	t.Helper()
 	body := []byte(`{"actions_enabled":` + map[bool]string{true: "true", false: "false"}[actions] + `}`)
 	if _, err := pool.Exec(context.Background(), `
-		INSERT INTO policies (tenant_id, version, body, signature_b64, issued_by)
-		VALUES ($1,1,$2,'sig',$3)`, tenant, body, uuid.New()); err != nil {
+		INSERT INTO policies (id, tenant_id, version, body, signature_b64, issued_by)
+				VALUES ($1,$2,1,$3,'sig',$4)`,
+				uuid.New(), tenant, body, uuid.New()); err != nil {
 		t.Fatalf("policy: %v", err)
 	}
 }

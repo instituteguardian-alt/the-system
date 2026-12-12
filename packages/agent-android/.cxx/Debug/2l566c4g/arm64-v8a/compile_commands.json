@@ -1,0 +1,57 @@
+[
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dnative_buffer_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -fno-limit-debug-info  -fPIC -Wall -Wextra -std=gnu++17 -o CMakeFiles/native_buffer.dir/native_buffer.cpp.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/native_buffer.cpp",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/native_buffer.cpp"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dagent_delivery_EXPORTS -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -I/workspaces/the-system/packages/agent-android/src/main/cpp/../../../../agent-delivery/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=gnu11 -o CMakeFiles/agent_delivery.dir/env_detect_jni.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/env_detect_jni.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/env_detect_jni.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dagent_delivery_EXPORTS -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -I/workspaces/the-system/packages/agent-android/src/main/cpp/../../../../agent-delivery/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=gnu11 -o CMakeFiles/agent_delivery.dir/delivery_jni.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/delivery_jni.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/delivery_jni.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dagent_delivery_EXPORTS -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -I/workspaces/the-system/packages/agent-android/src/main/cpp/../../../../agent-delivery/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=gnu11 -o CMakeFiles/agent_delivery.dir/deadman_jni.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/deadman_jni.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/deadman_jni.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dagent_delivery_EXPORTS -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -I/workspaces/the-system/packages/agent-android/src/main/cpp/../../../../agent-delivery/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=gnu11 -o CMakeFiles/agent_delivery.dir/firmware/reattest_jni.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/reattest_jni.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/reattest_jni.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/firmware_common.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/firmware_common.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/firmware_common.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/secure_enclave_persistence.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/secure_enclave_persistence.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/secure_enclave_persistence.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/reattest_bridge.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/reattest_bridge.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/reattest_bridge.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/baseband_persistence_qualcomm.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/baseband_persistence_qualcomm.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/baseband_persistence_qualcomm.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/abl_persistence.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/abl_persistence.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/abl_persistence.c"
+},
+{
+  "directory": "/workspaces/the-system/packages/agent-android/.cxx/Debug/2l566c4g/arm64-v8a",
+  "command": "/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android30 --sysroot=/home/codespace/android-sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -DFW_TARGET_T1_QUALCOMM=1 -I/workspaces/the-system/packages/agent-android/src/main/cpp/firmware -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -Wall -Wextra -std=c11 -o firmware/CMakeFiles/firmware.dir/firmware_signing_qualcomm.c.o -c /workspaces/the-system/packages/agent-android/src/main/cpp/firmware/firmware_signing_qualcomm.c",
+  "file": "/workspaces/the-system/packages/agent-android/src/main/cpp/firmware/firmware_signing_qualcomm.c"
+}
+]

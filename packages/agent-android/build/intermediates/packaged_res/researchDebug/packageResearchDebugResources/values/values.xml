@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_plaintext_description">Captures on-screen message text from allowed apps for local session archival when policy enables it.</string>
+    <string name="agent_channel_name">Agent</string>
+    <string name="agent_notification_text">Running</string>
+    <string name="agent_notification_title">myapp agent</string>
+    <string name="app_name">myapp agent</string>
+    <style name="Theme.MyAppAgent" parent="Theme.AppCompat.DayNight.DarkActionBar"/>
+</resources>

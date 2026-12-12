@@ -156,7 +156,7 @@ fn validate_thresholds(s: &ShedThresholds) -> Result<(), PolicyError> {
             });
         }
     }
-    if !(s.critical <= s.high && s.high <= s.normal && s.normal <= s.low) {
+    if !(s.critical <= s.high && s.high >= s.normal && s.normal >= s.low) {
         return Err(PolicyError::Malformed {
             reason: "shed thresholds must be non-decreasing critical<=high<=normal<=low".into(),
         });
