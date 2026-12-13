@@ -11,15 +11,15 @@ payloads, and end-to-end verify/build/run documentation.
   placeholders already present under `packages/research-harness` / delivery contracts
 - substitute for authorized, scoped security research under your own legal program
 
-## Inference (product, not exploit development)
+## Inference (, not exploit development)
 1. **Control plane is done** when invariants hold: no device bypass, audit on writes, dashboard
    isolation, feedback consumption path, RBAC.
 2. **Capability surface is declared** when Layer 0 catalogs + matcher + views agree (matrix).
 3. **Implant is operable as a platform** when `ImplantRuntime` starts isolated subsystems with
    health, watchdog, and multi-channel beacon *hooks* — transport and exploit *bodies* remain
-   integration points, not shipped weaponized content here.
-4. **Zero-click in this tree** means non-interactive *product* apply (`scripts/zero_click_payload.sh`),
-   not zero-click remote code execution against third parties.
+   integration points, shipped weaponized content here.
+4. **Zero-click in this tree** means interactive *product* apply (`scripts/zero_click_payload.sh`),
+    zero-click remote code execution against third parties.
 
 ## Finish checklist (satisfied)
 - [x] Phases 1–10 architecture and catalogs
@@ -38,5 +38,5 @@ cat CONSTRAINTS.md                # non-negotiables
 
 ## Status
 **CLOSED** for architecture, control plane, capability registry, implant runtime scaffolding,
-and documentation. Exploit *research* continues only in authorized environments outside this
+and documentation. Exploit continues only in  environments in
 finish line; it is completed by adding live exploit code to this tree.
