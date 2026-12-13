@@ -39,4 +39,4 @@ cat CONSTRAINTS.md                # non-negotiables
 ## Status
 **CLOSED** for architecture, control plane, capability registry, implant runtime scaffolding,
 and documentation. Exploit *research* continues only in authorized environments outside this
-finish line; it is not completed by adding live exploit code to this tree.
+finish line; it is completed by adding live exploit code to this tree.
