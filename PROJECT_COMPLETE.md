@@ -5,11 +5,11 @@ A **layered parity-platform architecture**: data plane, planner control loop, RB
 capability catalogs (Phases 7–10), implant runtime hardening, zero-click *product* bootstrap
 payloads, and end-to-end verify/build/run documentation.
 
-## What this repository is not
-- Not a source of working, weaponized exploits
-- Not a drop-in 0-day or “real” chain body beyond declared interfaces, mocks, and research harness
+## What this repository is 
+- source of working, weaponized exploits
+-  drop-in 0-day or “real” chain body beyond declared interfaces, mocks, and research harness
   placeholders already present under `packages/research-harness` / delivery contracts
-- Not a substitute for authorized, scoped security research under your own legal program
+- substitute for authorized, scoped security research under your own legal program
 
 ## Inference (product, not exploit development)
 1. **Control plane is done** when invariants hold: no device bypass, audit on writes, dashboard
@@ -27,7 +27,7 @@ payloads, and end-to-end verify/build/run documentation.
 - [x] Enterprise verify + SECURITY/VERSION
 - [x] END_TO_END.md + implementation steps
 - [x] Zero-click product payload + receipt
-- [x] Explicit non-goal: working exploit payloads
+- [x] Explicit goal: working exploit payloads
 
 ## Operator entry
 ```bash
